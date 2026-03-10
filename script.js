@@ -11,11 +11,25 @@ let harePosition = 1
 let raceIntervalId = null
 let stepCount = 0
 
+let tortoiseScore = 0
+let hareScore = 0
+
 startBtn.addEventListener('click', startRace)
+//update the current score board numbers
+function updateScoreboard(){
+    tortoiseWins.textContent = `Total wins for Tortoise: ${tortoiseScore}`
+    hareWins.textContent = `Total wins for Hare: ${hareScore}`
+}
 
 //start the race with a button click
 //trigger the move every second (setInterval())
 function startRace(){
+    tortoisePosition = 1
+    harePosition = 1
+    stepCount = 0
+
+    renderTrack()
+
     messageEl.textContent = "BANG!!! AND THEY ARE OFF!!!"
 
     startBtn.disabled = true
@@ -114,12 +128,17 @@ function showResult(){
         messageEl.textContent = "It's a tie!"
     } else if (tortoisePosition >= TRACK_LENGTH){
         messageEl.textContent = "TORTOISE WINS!"
-    } else if (tortoisePosition >= TRACK_LENGTH){
+        tortoiseScore += 1
+    } else if (harePosition >= TRACK_LENGTH){
         messageEl.textContent = "Hare wins, Yuck!"
+        hareScore += 1
     } else {
         messageEl.textContent = "Race stopped..."
     }
+
+    updateScoreboard()
 }
 
 //initial render off the empty track
 renderTrack()
+updateScoreboard()
