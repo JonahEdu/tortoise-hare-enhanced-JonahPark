@@ -3,6 +3,8 @@ const TRACK_LENGTH = 70 //sometimes constant variables are all CAPS
 const startBtn = document.getElementById('startBtn')
 const messageEl = document.getElementById('message')
 const trackEl = document.getElementById('track')
+const tortoiseWins = document.getElementById('tortoiseWins')
+const hareWins = document.getElementById('hareWins')
 
 let tortoisePosition = 1
 let harePosition = 1
